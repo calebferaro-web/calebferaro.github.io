@@ -17,5 +17,5 @@ Examples of how to use the project.
 ### Authors
 
 - Caleb Feraro
-- Henry Julio  
-- Victor
+- Henry Julio
+- Preetinder bajwa
