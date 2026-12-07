@@ -174,23 +174,201 @@ recycleBin() {
     done
 }
 
+terminalQuiz() {
+    clear
+
+    echo "=============================="
+    echo "     TERMINAL COMMANDS QUIZ"
+    echo "=============================="
+
+    score=0
+    total=10
+
+    echo
+    echo "Question 1:"
+    echo "Which command displays files and folders?"
+    echo "A. cd"
+    echo "B. ls"
+    echo "C. pwd"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Bb] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: B"
+    fi
+
+    echo
+    echo "Question 2:"
+    echo "Which command changes the current directory?"
+    echo "A. cd"
+    echo "B. ls"
+    echo "C. rm"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Aa] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: A"
+    fi
+
+    echo
+    echo "Question 3:"
+    echo "Which command creates a folder?"
+    echo "A. rm"
+    echo "B. mkdir"
+    echo "C. cat"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Bb] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: B"
+    fi
+
+    echo
+    echo "Question 4:"
+    echo "Which command shows your current directory?"
+    echo "A. cp"
+    echo "B. mv"
+    echo "C. pwd"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Cc] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: C"
+    fi
+
+    echo
+    echo "Question 5:"
+    echo "Which command clears the terminal screen?"
+    echo "A. clear"
+    echo "B. ls"
+    echo "C. cd"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Aa] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: A"
+    fi
+
+    echo
+    echo "Question 6:"
+    echo "Which command creates an empty file?"
+    echo "A. cat"
+    echo "B. touch"
+    echo "C. pwd"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Bb] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: B"
+    fi
+
+    echo
+    echo "Question 7:"
+    echo "Which command copies a file?"
+    echo "A. mv"
+    echo "B. rm"
+    echo "C. cp"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Cc] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: C"
+    fi
+
+    echo
+    echo "Question 8:"
+    echo "Which command moves or renames a file?"
+    echo "A. mv"
+    echo "B. ls"
+    echo "C. cat"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Aa] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: A"
+    fi
+
+    echo
+    echo "Question 9:"
+    echo "Which command removes a file?"
+    echo "A. mkdir"
+    echo "B. rm"
+    echo "C. pwd"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Bb] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: B"
+    fi
+
+    echo
+    echo "Question 10:"
+    echo "Which command displays file contents?"
+    echo "A. cp"
+    echo "B. cd"
+    echo "C. cat"
+    read -r -p "Your answer: " answer
+
+    if [[ "$answer" == [Cc] ]]; then
+        echo "Correct!"
+        ((score++))
+    else
+        echo "Incorrect! Answer: C"
+    fi
+
+    # AUTOMATIC GRADING
+    percentage=$((score * 100 / total))
+
+    echo
+    echo "=============================="
+    echo "       QUIZ COMPLETED"
+    echo "=============================="
+
+    echo "Score: $score out of $total"
+    echo "Percentage: $percentage%"
+
+    if [ "$percentage" -ge 80 ]; then
+        echo "Grade: A"
+    elif [ "$percentage" -ge 70 ]; then
+        echo "Grade: B"
+    elif [ "$percentage" -ge 60 ]; then
+        echo "Grade: C"
+    elif [ "$percentage" -ge 50 ]; then
+        echo "Grade: D"
+    else
+        echo "Grade: F"
+    fi
+
+    if [ "$percentage" -ge 50 ]; then
+        echo "Result: PASS"
+    else
+        echo "Result: FAIL"
+    fi
+}
+
+
 while true
 do
     echo
-    echo "Please select an option from the menu (1-11):"
-    read -r choice || break
-
-    if [ -z "$choice" ]; then
-        echo "Error: You did not enter a selection."
-        continue
-    fi
-
-    case "$choice" in
-        *[!0-9]*)
-            echo "Error: Invalid input. Please enter numbers only."
-            continue
-            ;;
-    esac
+    read -r -p "Please select an option (1-12): " choice
 
     case "$choice" in
         1)
@@ -224,16 +402,17 @@ do
             recycleBin
             ;;
         11)
+            terminalQuiz
+            ;;
+        12)
             echo "Thank you for using Linux Command Manager."
             break
             ;;
         *)
             echo "Error: Invalid menu option."
-            echo "Please choose a number from 1 to 11."
             ;;
     esac
 
     echo
     read -r -p "Press Enter to return to the main menu..."
-    bash features-1.sh
 done
